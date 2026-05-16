@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jal-Sanchay Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header>
+      <h1>Jal-Sanchay Tracker</h1>
+      <p>Track rainwater harvest, tank progress, and household water savings.</p>
+    </header>
+
+    <section class="card input-card">
+      <h2>Setup & Data Entry</h2>
+      <div class="field-row">
+        <label for="roofArea">Roof area (sq. meters)</label>
+        <input id="roofArea" type="number" min="0" step="0.1" placeholder="e.g. 50" />
+      </div>
+      <div class="field-row">
+        <label for="rainfall">Rainfall today (mm)</label>
+        <input id="rainfall" type="number" min="0" step="0.1" placeholder="e.g. 20" />
+      </div>
+      <div class="field-row">
+        <label for="tankCapacity">Tank capacity (liters)</label>
+        <input id="tankCapacity" type="number" min="0" step="1" placeholder="e.g. 2000" />
+      </div>
+      <button id="calculateBtn">Calculate Water Wealth</button>
+      <p id="errorText" class="error-text" aria-live="polite"></p>
+    </section>
+
+    <section class="card dashboard-card">
+      <h2>Dashboard</h2>
+      <div class="metric-grid">
+        <div class="metric">
+          <span class="metric-label">Liters Saved Today</span>
+          <strong id="litersSaved">0</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Total Saved This Month</span>
+          <strong id="monthlyTotal">0</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Household Water Days</span>
+          <strong id="waterDays">0</strong>
+        </div>
+      </div>
+      <div class="tank-visual">
+        <span>Tank fill</span>
+        <div class="tank-shell">
+          <div id="tankLevel" class="tank-level"></div>
+        </div>
+        <span id="tankInfo">0% of capacity</span>
+      </div>
+    </section>
+
+    <section class="card tips-card">
+      <h2>Water Harvesting Tips</h2>
+      <ul>
+        <li>Keep gutters and pipes clean so rainwater flows freely to the tank.</li>
+        <li>Use a first-flush diverter to avoid debris and clean roof water.</li>
+        <li>Check tank seals regularly to prevent loss through leaks.</li>
+        <li>Store water in a shaded place to keep it cool and reduce algae growth.</li>
+        <li>Plan gardening and household use around rainfall to maximize savings.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
